@@ -22,3 +22,5 @@ codigo/frontend/dist/
 # Documentación irrelevante
 ai-p-document/
 informe_final.md
+# Datos reales de pacientes: no se versionan (se descargan con `python -m aldimi_models.real_data`)
+datos/reales/*.csv
