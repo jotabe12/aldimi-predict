@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: Pruebas del pipeline (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: evidencia/requirements-lock.txt
+      - run: pip install -r evidencia/requirements-lock.txt
+      - name: pytest (incluye las pruebas anti-fuga)
+        working-directory: codigo/ia_models
+        run: python -m pytest -q -rxX
+
+  reproduccion:
+    name: Reproducir las métricas publicadas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # el script extrae el tag informe-final-2026-07-06 con git archive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: evidencia/requirements-lock.txt
+      - run: pip install -r evidencia/requirements-lock.txt
+      - name: Reentrenar la versión del informe y comparar con la fuente
+        run: python evidencia/reproducir_informe_final.py --anti-fuga
+      - name: Resumen
+        if: always()
+        run: test -f evidencia/RESULTADOS.md && cat evidencia/RESULTADOS.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-reproduccion
+          path: |
+            evidencia/RESULTADOS.md
+            evidencia/resultados_reproduccion.json
+
+  demo-onnx:
+    name: Demo de inferencia ONNX
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: evidencia/requirements-lock.txt
+      - run: pip install -r evidencia/requirements-lock.txt
+      - run: python evidencia/demo_onnx.py
+
+  backend:
+    name: Backend Rust (cargo test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: codigo/backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: codigo/backend
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+
+  frontend:
+    name: Frontend (build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: codigo/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: codigo/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
