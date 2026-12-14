@@ -1,0 +1,13 @@
+# Versiones con las que se reprodujeron las métricas de la presentación final el 14/12/2026.
+# Python 3.12. Instalar con: pip install -r evidencia/requirements-lock.txt
+matplotlib==3.11.2
+numpy==2.5.5
+onnx==1.23.2
+onnxmltools==1.17.0
+onnxruntime==1.32.0
+pandas==3.1.2
+pytest==9.2.0
+scikit-learn==1.10.0
+scipy==1.18.1
+skl2onnx==1.21.0
+xgboost==3.4.1

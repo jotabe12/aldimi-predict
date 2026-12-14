@@ -2,6 +2,10 @@
 
 Estos CSV se descargan con `python -m aldimi_models.real_data` (no editar a mano).
 
+> **14/12/2026:** los CSV ya no se versionan en esta copia (`.gitignore`). Son datos reales de pacientes,
+> aunque públicos y desidentificados, y SPARCS incluye a menores de edad. El historial anterior conserva los
+> commits originales del equipo; para usarlos, descárgalos con el comando de arriba desde sus fuentes oficiales.
+
 | Archivo | Fuente real | Uso |
 |---|---|---|
 | `ed_triage_iran.csv` | [Mendeley Data doi:10.17632/vhzyyktrz5.1](https://data.mendeley.com/datasets/vhzyyktrz5/1) — 143 582 admisiones reales de urgencias de un hospital universitario (CC-BY). Edad, motivo de consulta (ICD), dolor, estados crítico/estupor, signos vitales y **grado de triaje 1-5 asignado por enfermería**. | Evaluado para el modelo (a) `prioridad_atencion` (ESI 1-2 → Alto, 3 → Medio, 4-5 → Bajo). **Descartado**: F1-macro 0.993 > 0.95 (el triaje es casi determinista de sus insumos). Ver informe. |
