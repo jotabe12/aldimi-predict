@@ -44,8 +44,18 @@ Los demás integrantes no tienen commits en el repositorio. Sus aportes están e
 ### Mis aportes en 2026-1 (proyecto original)
 Fueron declarados por mí y no aparecen como commits, porque el trabajo se compartía en Colab y en los informes:
 
-- limpieza de datos, EDA e insights sobre pacientes, stock, consumo, estadías y donaciones;
+- curación y limpieza de los datos de inventario y ocupación (`hospital_inventory_2.csv`, `occupancy_2.csv`):
+  - imputación de nulos y de fechas de vencimiento (`expiry_date`);
+  - verificación de la continuidad temporal;
+- EDA e insights sobre pacientes, stock, consumo, estadías y donaciones, incluida la correlación positiva entre la ocupación de
+  familias y el consumo diario (r ≈ 0.92, Figura 5 del informe);
+- el diseño de las métricas de negocio:
+  - recall como prioridad, con metas de ≥ 85 % en prioridad Alta y ≥ 90 % en quiebre de stock;
+  - además, F1-macro, MAE, RMSE y WMAPE en lugar del accuracy, para reducir los falsos negativos en la atención y el
+    desabastecimiento;
 - la metodología: CRISP-DM, métricas de aceptación y el criterio de excluir variables derivadas del target;
+- el informe de evaluación de desempeño (rúbrica ABET 5, criterios c1 a c3) y la guía técnica para sustentar el dashboard y el
+  flujo de predicción de extremo a extremo;
 - el sustento del buen desempeño de los modelos de alerta de stock y de demanda;
 - la explicación honesta de por qué los modelos de estadía y de donaciones rindieron poco;
 - apoyo en la migración de la arquitectura a la aplicación web.
