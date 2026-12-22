@@ -58,7 +58,7 @@ Fueron declarados por mí y no aparecen como commits, porque el trabajo se compa
   flujo de predicción de extremo a extremo;
 - el sustento del buen desempeño de los modelos de alerta de stock y de demanda;
 - la explicación honesta de por qué los modelos de estadía y de donaciones rindieron poco;
-- apoyo en la migración de la arquitectura a la aplicación web.
+- pruebas funcionales de la app web junto al responsable del frontend.
 
 Lo que sí se puede verificar es el resultado: las cifras del EDA de la presentación final se recalculan con
 [`evidencia/reproducir_informe_final.py`](evidencia/reproducir_informe_final.py). Entre ellas, los 1,410 nulos, la distribución
